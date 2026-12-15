@@ -1,15 +1,34 @@
 import '../../assets/styles/components/_cart.css'
-import { useSelector } from 'react-redux';
-import { setPets } from '../../redux/Slices/cartSlice';
+import { useDispatch, useSelector } from 'react-redux';
+import { setNotice, setPets } from '../../redux/Slices/cartSlice';
+
+const petLabel = (pet) => pet.name || "tu nuevo amigo";
+
+const joinNames = (names) => {
+    if (names.length === 1) return names[0];
+    return `${names.slice(0, -1).join(", ")} y ${names[names.length - 1]}`;
+};
 
 const Cart =({onClose})=>{
 
+    const dispatch = useDispatch();
     const pets = useSelector(state => state.cart.pets);
+    const petList = Array.isArray(pets) ? pets : [];
     console.log('Pets',pets)
 
     const handleClose =()=>{
         onClose();
     }
+
+    const handleAdopt = () => {
+        if (petList.length === 0) return;
+        const names = petList.map(petLabel);
+        const several = names.length > 1;
+        dispatch(setNotice({
+            title: "¡Solicitud enviada!",
+            text: `Recibimos tu interés por ${joinNames(names)}. El siguiente paso es visitar el refugio para ${several ? "conocerlos" : "conocerlo"} en persona, completar la solicitud y realizar una entrevista breve. Después firmas el contrato de adopción y ${several ? "te los llevas" : "te lo llevas"} a casa.`,
+        }));
+    };
     
     return(
         <>
@@ -22,10 +41,10 @@ const Cart =({onClose})=>{
             </div>
             <div className="cart__body">
                 <ul className='cart__body--listpets'>
-                {pets.length > 0 ? (
-                    pets.map(pet => (
+                {petList.length > 0 ? (
+                    petList.map(pet => (
                         <li key={pet.id} className="cart__body--listpets-pet">
-                            <img src={pet.url} />
+                            <img src={pet.url} alt={pet.name || 'Mascota en adopción'} loading="lazy" decoding="async" />
                             <p>{pet.name || 'Nombre no disponible'}</p>
                             <p>{pet.life_span || 'Edad no disponible'}</p>
                         </li>
@@ -36,7 +55,7 @@ const Cart =({onClose})=>{
                 </ul>
             </div>
             <div className="cart__footer--actions">
-                    <button className='cart__footer--btn-adoption'>Adoptar</button>
+                    <button type="button" className='cart__footer--btn-adoption' onClick={handleAdopt}>Adoptar</button>
                     <button className='cart__footer--btn-continue' onClick={handleClose}>Seguir explorando</button>
             </div>
         </div>

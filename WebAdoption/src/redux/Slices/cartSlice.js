@@ -2,6 +2,7 @@ import { createSlice } from "@reduxjs/toolkit";
 
 const initialState ={
     pets:[],
+    notice:null,
     loading:false,
     error:null
 };
@@ -25,9 +26,15 @@ export const cartSlice = createSlice({
             {
                 pet.adopted = false;
             }
+        },
+        setNotice(state, action){
+            state.notice = action.payload;
+        },
+        clearNotice(state){
+            state.notice = null;
         }
     }
 });
 
-export const {setPets, deleteFromAdopted, addToAdopted} = cartSlice.actions;
+export const {setPets, deleteFromAdopted, addToAdopted, setNotice, clearNotice} = cartSlice.actions;
 export default cartSlice.reducer;

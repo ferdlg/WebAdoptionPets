@@ -10,7 +10,7 @@ const Banner = ({ imageUrl }) => {
     <div className="banner" style={bannerStyle}>
       <div className='banner__text-paragraph'>
         <p className='banner__text'>No compres, </p>
-        <p className='banner__text'>!!Adopta!!</p>
+        <p className='banner__text'>¡Adopta!</p>
       </div>
     </div>
   );

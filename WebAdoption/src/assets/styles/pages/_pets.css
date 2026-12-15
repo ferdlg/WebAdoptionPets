@@ -1,13 +1,63 @@
-.page__dogs{
-    margin: 10px;
-    display: flex;
-    flex-wrap: wrap; /* Si quieres que se ajusten a la siguiente línea si no hay espacio */
-    gap: 16px; /* Espaciado entre las tarjetas */
+.pets__page {
+  box-sizing: border-box;
+  width: min(1680px, calc(100% - 32px));
+  margin: 0 auto;
+  padding: 8px 0 32px;
 }
 
-.page__cats{
-    margin: 10px;
-    display: flex;
-    flex-wrap: wrap; /* Si quieres que se ajusten a la siguiente línea si no hay espacio */
-    gap: 16px; /* Espaciado entre las tarjetas */
+.pets__title {
+  font-size: clamp(1.6rem, 4vw, 2rem);
+  text-align: center;
+  margin: 8px 0 20px;
+}
+
+.page__dogs,
+.page__cats,
+.pets__skeleton {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+}
+
+@media (min-width: 700px) {
+  .page__dogs,
+  .page__cats,
+  .pets__skeleton {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1100px) {
+  .page__dogs,
+  .page__cats,
+  .pets__skeleton {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+  }
+}
+
+@media (min-width: 1600px) {
+  .pets__page {
+    width: min(1920px, calc(100% - 80px));
+  }
+
+  .page__dogs,
+  .page__cats,
+  .pets__skeleton {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 24px;
+  }
+}
+
+.pets__skeleton-card {
+  height: 280px;
+  border-radius: 8px;
+  background: linear-gradient(90deg, #f3f3f3 25%, #e8e8e8 50%, #f3f3f3 75%);
+  background-size: 200% 100%;
+  animation: pets-shimmer 1.2s infinite;
+}
+
+@keyframes pets-shimmer {
+  0% { background-position: 100% 0; }
+  100% { background-position: -100% 0; }
 }

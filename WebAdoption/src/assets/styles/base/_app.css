@@ -4,6 +4,16 @@
   min-width: 100%;
 }
 
+.layout {
+  padding-top: 88px;
+}
+
+@media (max-width: 768px) {
+  .layout {
+    padding-top: 120px;
+  }
+}
+
 *{
   margin: 0;
   padding: 0;

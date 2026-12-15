@@ -3,7 +3,7 @@
     inset: 0; 
     background: white;
     display: flex;
-    z-index: 1000;
+    z-index: 1100;
     justify-content: center;
     align-items: center;
 }
@@ -54,8 +54,8 @@
 .cart__footer--actions{
     display: flex;
     flex-direction: column;
-    justify-items: center;
     align-items: center;
+    gap: 12px;
     padding:1em;
 }
 
@@ -63,7 +63,6 @@
     background-color: rgb(225, 191, 21);
     border: 2px solid rgb(177, 150, 16);
     padding: 1rem;
-    margin-bottom: 0.5em;
     border-radius: 0.5em;
     
 }

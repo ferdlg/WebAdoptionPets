@@ -7,29 +7,32 @@
   justify-content: center;
   background-size: cover; 
   background-position: center; 
-  min-height: 500px; 
-  min-width: 100% !important; 
+  min-height: 280px;
+  min-width: 100%;
+  padding: 24px 16px;
+  box-sizing: border-box;
 }
 .banner__text {
   font-family: "DynaPuff", system-ui;
-  max-width: 200%;
-  text-align: left !important;
+  max-width: 100%;
+  text-align: left;
 }
 .banner__text-paragraph {
   color: rgb(81, 39, 39);
-  font-size: 80px;
+  font-size: clamp(2rem, 6vw, 4.5rem);
   font-weight: initial;
   text-align: left;
-  justify-content: left;
+  line-height: 1.1;
 }
+@media (min-width: 1600px) {
+  .banner {
+    min-height: 360px;
+  }
+}
+
 @media (max-width: 768px) {
-  .banner--mobile {
-    min-height: 350px; 
-  }
-  .banner__text--mobile {
-    max-width: 80% !important;
-  }
-  .banner__text-paragraph--mobile {
-    font-size: 35px !important;
+  .banner {
+    min-height: 180px;
+    padding: 16px;
   }
 }

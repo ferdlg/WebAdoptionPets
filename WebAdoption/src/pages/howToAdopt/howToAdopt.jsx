@@ -21,27 +21,21 @@ const HowToAdopt = () => {
   ];
 
   return (
-    <>
-  
-      <div className="how-to-adopt">
-        <h1 className="how-to-adopt__title">¿Estás listo para adoptar?</h1>
-        <div className="how-to-adopt__steps">
-        
+    <div className="how-to-adopt">
+      <h1 className="how-to-adopt__title">¿Estás listo para adoptar?</h1>
+      <div className="how-to-adopt__steps">
         {steps.map((step, index) => (
-          <StepCard 
-            key={index} 
-            image={step.image} 
-            text={step.text} 
-            stepNumber={index + 1} 
+          <StepCard
+            key={step.text}
+            image={step.image}
+            text={step.text}
+            stepNumber={index + 1}
           />
         ))}
       </div>
-      
       <video className="mini-video" src={pawVideo} autoPlay loop muted />
     </div>
-    </>
   );
 };
-
 
 export default HowToAdopt;

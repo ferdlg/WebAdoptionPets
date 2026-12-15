@@ -1,16 +1,13 @@
-
 import '../assets/styles/components/button.css';
 import { MdPets } from "react-icons/md";
 
-const Button = ({ label, onClick }) => {
+const Button = ({ label = "Ver más", onClick }) => {
   return (
-    <button onClick={onClick} className="button__element">
+    <button onClick={onClick} className="button__element" type="button">
       {label}
-      ver mas _
-      <MdPets />
+      <MdPets aria-hidden="true" />
     </button>
   );
 };
 
 export default Button;
-
