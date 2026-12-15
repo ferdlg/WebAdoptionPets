@@ -44,7 +44,6 @@ const Modal = ({ onClose, dataPet }) => {
 
   const notes = [
     asText(breed?.description) ? { label: "Descripción", value: breed.description } : null,
-    asText(breed?.history) ? { label: "Historia", value: breed.history } : null,
   ].filter(Boolean);
 
   const handleClose = () => {
