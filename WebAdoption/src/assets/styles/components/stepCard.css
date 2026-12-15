@@ -1,37 +1,90 @@
 .step-card {
   display: flex;
   align-items: center;
+  height: 100%;
+  box-sizing: border-box;
   background-color: #d5c516;
   border-radius: 8px;
   box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
-  padding: 20px;
-  width: 350px; 
-  position: relative;
-  transition: transform 0.3s ease;
-  transform: translateX(var(--offset, 0px));
-  margin: 0 auto; 
+  padding: 16px;
+  width: 100%;
+  gap: 12px;
 }
 
 .step-card__number {
-  font-size: 8rem; 
+  font-size: 2rem;
   font-weight: bold;
   color: #000000;
-  opacity: 0.2;
-  position: absolute;
-  left: -70px; 
+  opacity: 0.35;
+  flex: 0 0 auto;
+  min-width: 1.5rem;
 }
 
 .step-card__image {
-  width: 100px; 
-  height: 100px; 
-  object-fit: cover; 
+  width: 88px;
+  height: 88px;
+  object-fit: cover;
   border-radius: 8px;
-  margin-right: 20px;
+  flex: 0 0 auto;
 }
 
 .step-card__text {
-  font-size: 1.2rem;
+  font-size: 1.05rem;
   text-align: left;
-  margin-left: 10px;
+  margin: 0;
   flex: 1;
+  line-height: 1.35;
+}
+
+@media (min-width: 1200px) {
+  .step-card {
+    padding: 20px 22px;
+    gap: 16px;
+    min-height: 148px;
+  }
+
+  .step-card__number {
+    font-size: 2.4rem;
+  }
+
+  .step-card__image {
+    width: 112px;
+    height: 112px;
+  }
+
+  .step-card__text {
+    font-size: 1.2rem;
+  }
+}
+
+@media (min-width: 1800px) {
+  .step-card {
+    padding: 24px 28px;
+    min-height: 168px;
+  }
+
+  .step-card__image {
+    width: 132px;
+    height: 132px;
+  }
+
+  .step-card__text {
+    font-size: 1.35rem;
+  }
+}
+
+@media (max-width: 699px) {
+  .step-card {
+    padding: 14px;
+    min-height: 112px;
+  }
+
+  .step-card__image {
+    width: 84px;
+    height: 84px;
+  }
+
+  .step-card__text {
+    font-size: 1rem;
+  }
 }
